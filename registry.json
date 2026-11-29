@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 12,
+  "revision": 13,
   "games": {
     "da-strike": {
       "transport": {
@@ -9,7 +9,12 @@
           "MAINEVENT",
           "MainEvent"
         ],
-        "action": "MOUSE"
+        "action": "MOUSE",
+        "currentRemote": "AimEvent",
+        "callbackPath": [
+          "Assets",
+          "Invoke"
+        ]
       },
       "weapons": {
         "ammoNames": [
@@ -38,9 +43,8 @@
         }
       },
       "environment": {
-        "effects": "BodyEffects",
+        "effects": "bodyvalues",
         "koValues": [
-          "K.O",
           "Knocked"
         ],
         "deadValues": [
@@ -56,12 +60,53 @@
         ],
         "animationPath": [
           "Animations"
-        ]
+        ],
+        "koAttributes": [
+          "Knocked"
+        ],
+        "deadAttributes": [
+          "Dead"
+        ],
+        "crewAttribute": "Crew",
+        "grabConstraint": "GRABBING_CONSTRAINT"
       },
       "name": "Da Strike",
       "placeIds": [
         "71547976750123"
-      ]
+      ],
+      "currentAdapter": {
+        "kind": "native-hitscan",
+        "mode": "event-table",
+        "clientScript": "F",
+        "aimRemote": "AimEvent",
+        "prediction": "motion",
+        "targetMetadata": true,
+        "readiness": true,
+        "reloadAttributes": [
+          "IsReloading",
+          "IsALongReload"
+        ],
+        "fireableAttribute": "IsGunFireable",
+        "displayAmmoAttribute": "ShownAmmo",
+        "cooldownAttribute": "FireCooldown",
+        "cooldownMargin": 0.01,
+        "confirmation": "predicted",
+        "confirmationAttribute": "LocalShot",
+        "rangeAttribute": "Pellets",
+        "singleRange": 300,
+        "multiRange": 300,
+        "timing": "current",
+        "feedbackRemote": "gunevent",
+        "loadingPath": [
+          "bodyvalues"
+        ],
+        "readyMarker": "LOADED",
+        "koAttribute": "Knocked",
+        "deadAttribute": "Dead",
+        "aimViewMode": "stream-restore",
+        "aimViewRestoreDelay": 0.04,
+        "aimViewMaxRawAge": 0.25
+      }
     },
     "da-uphill-2": {
       "transport": {
@@ -70,7 +115,12 @@
           "MAINEVENT",
           "MainEvent"
         ],
-        "action": "MOUSE"
+        "action": "MOUSE",
+        "currentRemote": "AimEvent",
+        "callbackPath": [
+          "Assets",
+          "Invoke"
+        ]
       },
       "weapons": {
         "ammoNames": [
@@ -117,12 +167,54 @@
         ],
         "animationPath": [
           "Animations"
-        ]
+        ],
+        "koAttributes": [
+          "Knocked",
+          "K.O"
+        ],
+        "deadAttributes": [
+          "Dead"
+        ],
+        "crewAttribute": "Crew",
+        "grabConstraint": "GRABBING_CONSTRAINT"
       },
       "name": "Da Uphill 2",
       "placeIds": [
         "86627569589105"
-      ]
+      ],
+      "currentAdapter": {
+        "kind": "native-hitscan",
+        "mode": "event-table",
+        "clientScript": "F",
+        "aimRemote": "AimEvent",
+        "prediction": "motion",
+        "targetMetadata": true,
+        "readiness": true,
+        "reloadAttributes": [
+          "IsReloading",
+          "IsALongReload"
+        ],
+        "fireableAttribute": "IsGunFireable",
+        "displayAmmoAttribute": "ShownAmmo",
+        "cooldownAttribute": "FireCooldown",
+        "cooldownMargin": 0.01,
+        "confirmation": "predicted",
+        "confirmationAttribute": "LocalShot",
+        "rangeAttribute": "Pellets",
+        "singleRange": 300,
+        "multiRange": 300,
+        "timing": "current",
+        "feedbackRemote": "gunevent",
+        "loadingPath": [
+          "bodyvalues"
+        ],
+        "readyMarker": "LOADED",
+        "koAttribute": "Knocked",
+        "deadAttribute": "Dead",
+        "aimViewMode": "stream-restore",
+        "aimViewRestoreDelay": 0.04,
+        "aimViewMaxRawAge": 0.25
+      }
     },
     "da-downhill": {
       "transport": {
@@ -178,7 +270,16 @@
         ],
         "animationPath": [
           "Animations"
-        ]
+        ],
+        "koAttributes": [
+          "Knocked",
+          "K.O"
+        ],
+        "deadAttributes": [
+          "Dead"
+        ],
+        "crewAttribute": "Crew",
+        "grabConstraint": "GRABBING_CONSTRAINT"
       },
       "name": "Da Downhill",
       "placeIds": [
@@ -264,7 +365,16 @@
         ],
         "blockNames": [
           "Block"
-        ]
+        ],
+        "koAttributes": [
+          "Knocked",
+          "K.O"
+        ],
+        "deadAttributes": [
+          "Dead"
+        ],
+        "crewAttribute": "Crew",
+        "grabConstraint": "GRABBING_CONSTRAINT"
       },
       "name": "Da Hood",
       "placeIds": [
