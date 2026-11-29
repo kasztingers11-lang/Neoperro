@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "revision": 11,
   "games": {
-   "da-strike": {
+   "Da-Strike": {
       "transport": {
         "kind": "mouse-remote",
         "remoteNames": [
