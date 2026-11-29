@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "revision": 11,
   "games": {
-    "da-strike": {
+   "da-strike": {
       "transport": {
         "kind": "mouse-remote",
         "remoteNames": [
@@ -60,7 +60,7 @@
       },
       "name": "Da Strike",
       "placeIds": [
-        "12983812312"
+        "71547976750123"
       ]
     },
     "da-uphill": {
