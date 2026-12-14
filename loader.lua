@@ -121,12 +121,18 @@ if authenticated and not forceReload and type(runtime) == 'table' and runtime.Al
 end
 
 assert(type(environment.neoperro) == 'table', '[neoperro] Put your table above the loader.')
-assert(type(connectionKey) == 'string' and #connectionKey > 0, '[neoperro] Put your private script_key above the loader.')
-local source = game:HttpGet('https://flowauth.net/v1/loaders/56265b6f33860b070090db29d343e59a.lua')
-local program = loadstring(source, '@neoperro-flowauth')
-assert(type(program) == 'function', '[neoperro] FlowAuth did not return a Lua loader.')
-source = nil
-local result = program(connectionKey)
+assert(type(connectionKey) == 'string' and #connectionKey > 0, '[neoperro] Pass your private key in the loader call.')
+script_key=connectionKey
+environment.script_key=connectionKey
+local started,result=pcall(function()
+    local source=game:HttpGet('https://flowauth.net/v1/loaders/56265b6f33860b070090db29d343e59a.lua')
+    local program=loadstring(source,'@neoperro-flowauth')
+    assert(type(program)=='function','[neoperro] FlowAuth did not return a Lua loader.')
+    return program(connectionKey)
+end)
+script_key=nil
+environment.script_key=nil
+if not started then error(result,0)end
 local loaded = activeRuntime()
 if type(loaded)=='table'and loaded.Alive and loaded.Distribution=='FlowAuth'and type(loaded.ApplyConfig)=='function'then
     local privateKey=connectionKey
