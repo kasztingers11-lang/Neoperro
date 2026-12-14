@@ -1,5 +1,16 @@
-local environment = getgenv()
-local connectionKey = ...
+local environment = _G
+if type(getgenv)=='function'then
+    local ok,value=pcall(getgenv)
+    if ok and type(value)=='table'then environment=value end
+end
+local stable=type(_G)=='table'and _G or environment
+if type(environment.neoperro)~='table'and type(stable.neoperro)=='table'then
+    environment.neoperro=stable.neoperro
+end
+local function activeRuntime()
+    return environment.__neoperroRuntimeV1 or stable.__neoperroRuntimeV1
+end
+local connectionKey,forceReload = ...
 if type(connectionKey) ~= 'string' then connectionKey = script_key or environment.script_key end
 local pendingConnection = environment.__neoperroPanelToken
 environment.__neoperroPanelToken = nil
@@ -8,7 +19,7 @@ environment.__neoperroPanelLaunch = launch
 local function connectPanel()
     local settings = environment.neoperro
     local previous = environment.__neoperroPanelBridge
-    local runtime = environment.__neoperroRuntimeV1
+    local runtime = activeRuntime()
     local builtInPanel = type(runtime) == 'table' and runtime.Alive and runtime.PanelAlwaysConnect == true
         and type(runtime.RefreshPanel) == 'function'
     if type(settings) ~= 'table' or not builtInPanel and settings['Web connect'] ~= true then
@@ -72,14 +83,14 @@ local function connectPanel()
             end
             if environment.__neoperroPanelLaunch ~= launch then return end
             problem = 'Could not start the dashboard connector. Run the key and loader again.'
-            if builtInPanel and environment.__neoperroRuntimeV1 == runtime and runtime.Alive then
+            if builtInPanel and activeRuntime() == runtime and runtime.Alive then
                 environment.__neoperroPanelToken = token
                 local started, bridge = pcall(runtime.RefreshPanel, runtime)
                 if started and type(bridge) == 'table' and bridge.Alive then return end
             end
             local source = game:HttpGet('https://raw.githubusercontent.com/kasztingers11-lang/Neoperro/main/connect.lua')
             if environment.__neoperroPanelLaunch ~= launch then return end
-            local active = environment.__neoperroRuntimeV1
+            local active = activeRuntime()
             if active ~= runtime or type(active) ~= 'table' or not active.Alive then return end
             local connector = loadstring(source, '@neoperro-panel')
             assert(type(connector) == 'function')
@@ -92,9 +103,15 @@ local function connectPanel()
         if not ok and environment.__neoperroPanelLaunch == launch then warn('[neoperro] ' .. problem) end
     end)
 end
-local expectedVersion = '3.2.15'
-local runtime = environment.__neoperroRuntimeV1
-if type(runtime) == 'table' and runtime.Alive and runtime.Version == expectedVersion
+local runtime = activeRuntime()
+local function matches(record)
+    if type(record)~='table'or record.Runtime~=runtime or type(record.MatchesKey)~='function'then return false end
+    local ok,accepted=pcall(record.MatchesKey,connectionKey)
+    return ok and accepted==true
+end
+local authenticated=matches(stable.__neoperroLoaderAuthorizationV1)
+    or matches(stable.__neoperroFlowAuthSessionV1)
+if authenticated and not forceReload and type(runtime) == 'table' and runtime.Alive
     and runtime.Distribution == 'FlowAuth' and type(runtime.ApplyConfig) == 'function' then
     script_key = nil
     local result = runtime:ApplyConfig(environment.neoperro)
@@ -110,9 +127,24 @@ local program = loadstring(source, '@neoperro-flowauth')
 assert(type(program) == 'function', '[neoperro] FlowAuth did not return a Lua loader.')
 source = nil
 local result = program(connectionKey)
-local loaded = environment.__neoperroRuntimeV1
-if type(loaded) == 'table' and loaded.Alive and loaded.Version ~= expectedVersion then
-    warn('[neoperro] Your provider is serving a different runtime version. Expected ' .. expectedVersion .. '.')
+local loaded = activeRuntime()
+if type(loaded)=='table'and loaded.Alive and loaded.Distribution=='FlowAuth'and type(loaded.ApplyConfig)=='function'then
+    local privateKey=connectionKey
+    local authorization={Runtime=loaded}
+    authorization.MatchesKey=function(candidate)return privateKey~=nil and candidate==privateKey end
+    stable.__neoperroLoaderAuthorizationV1=authorization
+    local destroy=loaded.Destroy
+    if type(destroy)=='function'then
+        loaded.Destroy=function(self,...)
+            if self==loaded then
+                privateKey=nil
+                if stable.__neoperroLoaderAuthorizationV1==authorization then stable.__neoperroLoaderAuthorizationV1=nil end
+            end
+            return destroy(self,...)
+        end
+    end
 end
 connectPanel()
 return result
+
+
