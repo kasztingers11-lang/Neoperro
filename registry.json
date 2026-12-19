@@ -223,7 +223,12 @@
           "MAINEVENT",
           "MainEvent"
         ],
-        "action": "MOUSE"
+        "action": "MOUSE",
+        "currentRemote": "AimEvent",
+        "callbackPath": [
+          "Assets",
+          "Invoke"
+        ]
       },
       "weapons": {
         "ammoNames": [
@@ -252,9 +257,8 @@
         }
       },
       "environment": {
-        "effects": "BodyEffects",
+        "effects": "bodyvalues",
         "koValues": [
-          "K.O",
           "Knocked"
         ],
         "deadValues": [
@@ -272,8 +276,7 @@
           "Animations"
         ],
         "koAttributes": [
-          "Knocked",
-          "K.O"
+          "Knocked"
         ],
         "deadAttributes": [
           "Dead"
@@ -283,8 +286,41 @@
       },
       "name": "Da Downhill",
       "placeIds": [
-        "87191066121126"
-      ]
+        "84732814226564"
+      ],
+      "currentAdapter": {
+        "kind": "native-hitscan",
+        "mode": "event-table",
+        "clientScript": "F",
+        "aimRemote": "AimEvent",
+        "prediction": "motion",
+        "targetMetadata": true,
+        "readiness": true,
+        "reloadAttributes": [
+          "IsReloading",
+          "IsALongReload"
+        ],
+        "fireableAttribute": "IsGunFireable",
+        "displayAmmoAttribute": "ShownAmmo",
+        "cooldownAttribute": "FireCooldown",
+        "cooldownMargin": 0.01,
+        "confirmation": "predicted",
+        "confirmationAttribute": "LocalShot",
+        "rangeAttribute": "Pellets",
+        "singleRange": 300,
+        "multiRange": 300,
+        "timing": "current",
+        "feedbackRemote": "gunevent",
+        "loadingPath": [
+          "bodyvalues"
+        ],
+        "readyMarker": "LOADED",
+        "koAttribute": "Knocked",
+        "deadAttribute": "Dead",
+        "aimViewMode": "stream-restore",
+        "aimViewRestoreDelay": 0.04,
+        "aimViewMaxRawAge": 0.25
+      }
     },
     "da-hood": {
       "transport": {
